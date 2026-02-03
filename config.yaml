@@ -1,0 +1,114 @@
+# CobolBreaker Configuration File
+# This is the default configuration template for CobolBreaker
+
+project:
+  name: "COBOL Modernization Project"
+  description: "Legacy COBOL system analysis and modernization"
+  source_dir: "./input"
+  output_dir: "./output"
+  cache_dir: "./cache"
+  temp_dir: "./temp"
+  include_patterns:
+    - "**/*.cbl"
+    - "**/*.cpy"
+  exclude_patterns:
+    - "**/test/**"
+    - "**/backup/**"
+    - "**/.git/**"
+
+parser:
+  dialect: "IBM"                    # Options: IBM, MF, Gnu, ACU
+  remove_columns: [1, 6]           # Remove sequence number columns
+  tab_width: 4                      # Tab character width
+  strict_mode: false                # Enable strict parsing
+  max_errors: 100                   # Maximum parsing errors before abort
+  encoding: "utf-8"                 # File encoding
+  newline_handling: "preserve"       # Newline character handling
+  copybook_search_paths:
+    - "./copybooks"
+    - "./include"
+  preprocessor_directives:
+    replace_literals: true
+    normalize_case: false
+
+llm:
+  provider: "openai"                # Options: openai, azure
+  model: "gpt-4-turbo"             # Model name
+  api_key: "${OPENAI_API_KEY}"     # Set as environment variable
+  api_base: "https://api.openai.com/v1"
+  temperature: 0.1                  # Response randomness (0.0-1.0)
+  max_tokens: 1000                 # Maximum response tokens
+  timeout: 30                       # Request timeout in seconds
+  retry_attempts: 3                # Number of retry attempts
+  retry_delay: 2.0                  # Delay between retries (seconds)
+  cache_enabled: true               # Enable response caching
+  cache_ttl: 168                    # Cache time-to-live (hours)
+  batch_size: 5                     # Paragraphs per API call
+  rate_limit: 60                    # Requests per minute
+
+scaffolding:
+  target_language: "java"           # Options: java, python
+  package_name: "com.company.legacy"
+  class_prefix: ""
+  class_suffix: "Service"
+  generate_tests: false             # Generate unit test stubs
+  include_comments: true            # Include LLM-generated comments
+  include_annotations: true         # Include framework annotations
+  type_mapping:
+    # Java type mappings
+    "PIC X": "String"
+    "PIC X(n)": "String"
+    "PIC 9": "Integer"
+    "PIC 9(n)": "Long"
+    "PIC S9": "Integer"
+    "PIC S9(n)": "Long"
+    "PIC 9(n)V9(n)": "BigDecimal"
+    "PIC S9(n)V9(n)": "BigDecimal"
+    "COMP-3": "BigDecimal"
+    "COMP": "Integer"
+  naming_convention:
+    class_case: "PascalCase"
+    method_case: "camelCase"
+    variable_case: "camelCase"
+    constant_case: "UPPER_CASE"
+  template_overrides: {}
+
+documentation:
+  title: "COBOL System Documentation"
+  description: "Generated documentation for legacy COBOL system"
+  author: "Modernization Team"
+  theme: "material"
+  theme_options:
+    palette:
+      primary: "blue"
+      accent: "light-blue"
+    font:
+      text: "Roboto"
+      code: "Roboto Mono"
+  plugins:
+    - "search"
+    - "mermaid2"
+  markdown_extensions:
+    - "codehilite"
+    - "admonition"
+    - "toc"
+  navigation:
+    - "Overview": "index.md"
+    - "Programs": "programs/"
+    - "Data Dictionary": "data-dictionary.md"
+    - "Analysis": "analysis.md"
+  include_diagrams: true
+  diagram_format: "mermaid"
+  include_metrics: true
+  include_cross_references: true
+
+logging:
+  level: "INFO"                     # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/cobolbreaker.log"
+  max_size: "10MB"
+  backup_count: 5
+  console_output: true
+  structured_logging: false
+  log_api_calls: true
+  log_performance: true

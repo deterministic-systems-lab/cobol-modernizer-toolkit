@@ -1,0 +1,54 @@
+# Core dependencies for CobolBreaker
+
+# ANTLR4 for COBOL parsing
+antlr4-python3-runtime==4.11.1
+
+# Graph processing
+networkx==3.1
+
+# Database and caching
+sqlite3
+
+# LLM integration
+openai==1.3.0
+tiktoken==0.5.1
+
+# Template rendering
+Jinja2==3.1.2
+
+# Configuration management
+PyYAML==6.0.1
+
+# Documentation generation
+mkdocs==1.5.2
+mkdocs-material==9.1.21
+mkdocs-mermaid2-plugin==1.1.1
+
+# HTTP requests
+requests==2.31.0
+
+# Data processing
+pandas==2.1.1
+numpy==1.24.3
+
+# Type hints and validation
+pydantic==2.4.2
+typing-extensions==4.8.0
+
+# Logging and monitoring
+structlog==23.1.0
+
+# File handling
+pathlib2==2.3.7
+
+# Regular expressions
+regex==2023.8.8
+
+# Date/time handling
+python-dateutil==2.8.2
+
+# Progress bars
+tqdm==4.66.1
+
+# Environment variable handling
+python-dotenv==1.0.0

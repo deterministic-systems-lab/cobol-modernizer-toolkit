@@ -205,3 +205,17 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# CobolBreaker specific
+cache/
+temp/
+logs/
+output/
+*.db
+*.sqlite
+*.sqlite3
+.env.local
+.env.production
+config.local.yaml
+examples/output/
+tests/fixtures/output/

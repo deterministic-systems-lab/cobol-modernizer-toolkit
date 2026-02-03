@@ -1,0 +1,187 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cobolbreaker"
+version = "0.1.0"
+description = "Legacy Modernization Engine for COBOL systems"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "CobolBreaker Team", email = "cobolbreaker@deterministic-systems-lab.org"}
+]
+maintainers = [
+    {name = "CobolBreaker Team", email = "cobolbreaker@deterministic-systems-lab.org"}
+]
+keywords = ["cobol", "legacy", "modernization", "parsing", "documentation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "antlr4-python3-runtime==4.11.1",
+    "networkx==3.1",
+    "openai==1.3.0",
+    "tiktoken==0.5.1",
+    "Jinja2==3.1.2",
+    "PyYAML==6.0.1",
+    "mkdocs==1.5.2",
+    "mkdocs-material==9.1.21",
+    "mkdocs-mermaid2-plugin==1.1.1",
+    "requests==2.31.0",
+    "pandas==2.1.1",
+    "numpy==1.24.3",
+    "pydantic==2.4.2",
+    "typing-extensions==4.8.0",
+    "structlog==23.1.0",
+    "pathlib2==2.3.7",
+    "regex==2023.8.8",
+    "python-dateutil==2.8.2",
+    "tqdm==4.66.1",
+    "python-dotenv==1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==7.4.2",
+    "pytest-cov==4.1.0",
+    "pytest-mock==3.11.1",
+    "pytest-asyncio==0.21.1",
+    "pytest-xdist==3.3.1",
+    "black==23.9.1",
+    "flake8==6.1.0",
+    "isort==5.12.0",
+    "mypy==1.5.1",
+    "pre-commit==3.4.0",
+    "sphinx==7.2.6",
+    "sphinx-rtd-theme==1.3.0",
+    "sphinx-autodoc-typehints==1.24.0",
+    "ipython==8.15.0",
+    "jupyter==1.0.0",
+    "memory-profiler==0.61.0",
+    "line-profiler==4.1.1",
+    "bandit==1.7.5",
+    "safety==2.3.5",
+    "pip-tools==7.3.0",
+    "build==0.10.0",
+    "twine==4.0.2",
+    "python-lsp-server==1.7.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/deterministic-systems-lab/cobol-modernizer-toolkit"
+Documentation = "https://cobolbreaker.readthedocs.io"
+Repository = "https://github.com/deterministic-systems-lab/cobol-modernizer-toolkit.git"
+"Bug Tracker" = "https://github.com/deterministic-systems-lab/cobol-modernizer-toolkit/issues"
+Changelog = "https://github.com/deterministic-systems-lab/cobol-modernizer-toolkit/blob/main/CHANGELOG.md"
+
+[project.scripts]
+cobolbreaker = "cobolbreaker.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cobolbreaker = ["templates/**/*", "grammars/**/*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["cobolbreaker"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "antlr4.*",
+    "networkx.*",
+    "openai.*",
+    "mkdocs.*",
+    "pandas.*",
+    "numpy.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/site-packages/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "build", "dist"]
+skips = ["B101", "B601"]
